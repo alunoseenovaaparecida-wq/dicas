@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mapa Mental SAEB</title>
+<style>
+body {
+  font-family: 'Segoe UI', sans-serif;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: #0f2027;
+  color: #fff;
+}
+
+#particles {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.mapa-container {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1;
+}
+
+/* Centro */
+.center {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 280px;
+  font-weight: bold;
+  font-size: 28px;
+  padding: 30px;
+  border-radius: 25px;
+  background: radial-gradient(circle, #ffd54f, #ffb300);
+  text-align: center;
+  box-shadow: 0 0 35px 10px rgba(255,213,79,0.7);
+  z-index: 20; 
+  color: #222;
+  animation: pulseCenter 2s infinite alternate;
+}
+
+@keyframes pulseCenter {
+  0% { transform: translate(-50%, -50%) scale(1); box-shadow: 0 0 20px 5px rgba(255,213,79,0.5); }
+  100% { transform: translate(-50%, -50%) scale(1.1); box-shadow: 0 0 50px 15px rgba(255,213,79,0.8); }
+}
+
+/* Boxes */
+.box-wrapper {
+  position: absolute;
+  width: 240px;
+  transition: transform 0.5s ease, z-index 0.3s;
+  z-index: 10;
+}
+
+.box {
+  width: 100%;
+  padding: 22px;
+  border-radius: 20px;
+  text-align: center;
+  cursor: pointer;
+  font-weight: 600;
+  transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+  color: #fff;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background-clip: border-box;
+  position: relative;
+  background-size: 200% 200%;
+}
+
+/* NOVAS CORES */
+.top .box { background: linear-gradient(135deg, #2196f3 0%, #0d47a1 100%); }   /* Azul */
+.left .box { background: linear-gradient(135deg, #9c27b0 0%, #4a148c 100%); }  /* Roxo */
+.right .box { background: linear-gradient(135deg, #ff9800 0%, #e65100 100%); } /* Laranja */
+.bottom .box { background: linear-gradient(135deg, #4caf50 0%, #1b5e20 100%); }/* Verde exército */
+
+.box.active {
+  transform: scale(1.2) rotate(-1deg);
+  box-shadow: 0 0 60px 15px rgba(255,255,255,0.8);
+  z-index: 15;
+}
+
+.icon {
+  font-size: 32px;
+  display: block;
+  margin-bottom: 12px;
+  text-shadow: 1px 1px 5px rgba(0,0,0,0.6);
+}
+
+.details {
+  margin-top: 10px;
+  font-size: 14px;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transform: translateY(-15px);
+  transition: max-height 0.5s ease, opacity 0.5s ease, transform 0.5s ease;
+  line-height: 1.7em;
+  text-align: left;
+  padding-left: 10px;
+}
+
+.box.active .details {
+  max-height: 400px;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Itens com check */
+.details span {
+  display: block;
+  position: relative;
+  padding-left: 25px;
+  opacity: 0;
+  transform: translateY(15px); /* começa em baixo */
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.details span::before {
+  content: "✔️";
+  color: #00ff66; /* check verde */
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+/* Quando ativo */
+.details span.show {
+  opacity: 1;
+  transform: translateY(0); /* sobe */
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  .center { position: relative; transform: none; margin-bottom: 30px; }
+  .box-wrapper { position: relative; transform: none; margin: 20px 0; top:auto; left:auto; }
+}
+</style>
+</head>
+<body>
+
+<canvas id="particles"></canvas>
+
+<div class="mapa-container">
+  <div class="center">📚 COMO ESTUDAR PARA PROVA DO SAEB?</div>
+
+  <div class="box-wrapper top">
+    <div class="box">
+      <span class="icon">📘</span>
+      CONHEÇA A PROVA
+      <div class="details">
+        <span>Entenda o formato do SAEB (questões objetivas)</span>
+        <span>Principais disciplinas: Língua Portuguesa e Matemática</span>
+        <span>Consulte provas anteriores</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="box-wrapper left">
+    <div class="box">
+      <span class="icon">✏️</span>
+      REFORCE O CONTEÚDO
+      <div class="details">
+        <span><strong>Língua Portuguesa:</strong> interpretação de texto, ortografia, gramática, coesão</span>
+        <span><strong>Matemática:</strong> operações, porcentagem, frações, gráficos</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="box-wrapper right">
+    <div class="box">
+      <span class="icon">🗂️</span>
+      ORGANIZE SEUS ESTUDOS
+      <div class="details">
+        <span>Cronograma semanal</span>
+        <span>Pomodoro e mapas mentais</span>
+        <span>Estudo com colegas</span>
+        <span>Alimentação e sono saudáveis</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="box-wrapper bottom">
+    <div class="box">
+      <span class="icon">📝</span>
+      PRATIQUE COM QUESTÕES
+      <div class="details">
+        <span>Provas anteriores do SAEB</span>
+        <span>Simulados online</span>
+        <span>Analise erros e revise</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const boxes = document.querySelectorAll('.box');
+const wrappers = document.querySelectorAll('.box-wrapper');
+
+function positionBoxes() {
+  const center = document.querySelector('.center');
+  const centerRect = center.getBoundingClientRect();
+  
+  boxes.forEach((box, i) => {
+    const wrapper = wrappers[i];
+    const detailsHeight = box.scrollHeight;
+    let offset = detailsHeight / 2 + 20;
+
+    if(wrapper.classList.contains('top')) offset += 40;
+
+    wrapper.style.zIndex = wrapper.classList.contains('top') ? 12 : 10;
+
+    if(wrapper.classList.contains('top')) {
+      wrapper.style.top = (centerRect.top + window.scrollY - offset - centerRect.height/2) + 'px';
+      wrapper.style.left = (centerRect.left + centerRect.width/2 - wrapper.offsetWidth/2) + 'px';
+    }
+    if(wrapper.classList.contains('bottom')) {
+      wrapper.style.top = (centerRect.bottom + offset) + 'px';
+      wrapper.style.left = (centerRect.left + centerRect.width/2 - wrapper.offsetWidth/2) + 'px';
+    }
+    if(wrapper.classList.contains('left')) {
+      wrapper.style.left = (centerRect.left + window.scrollX - offset - wrapper.offsetWidth) + 'px';
+      wrapper.style.top = (centerRect.top + centerRect.height/2 - wrapper.offsetHeight/2) + 'px';
+    }
+    if(wrapper.classList.contains('right')) {
+      wrapper.style.left = (centerRect.right + offset) + 'px';
+      wrapper.style.top = (centerRect.top + centerRect.height/2 - wrapper.offsetHeight/2) + 'px';
+    }
+  });
+}
+
+boxes.forEach(box=>{
+  box.addEventListener('click', ()=>{
+    // fecha os outros
+    boxes.forEach(b => { 
+      if(b!==box) {
+        b.classList.remove('active'); 
+        b.querySelectorAll('.details span').forEach(span => span.classList.remove('show'));
+      }
+    });
+
+    box.classList.toggle('active');
+
+    if(box.classList.contains('active')) {
+      const items = box.querySelectorAll('.details span');
+      items.forEach((item, index) => {
+        setTimeout(()=> item.classList.add('show'), index * 400);
+      });
+    }
+    setTimeout(positionBoxes, 150);
+  });
+});
+
+window.addEventListener('resize', positionBoxes);
+window.addEventListener('load', positionBoxes);
+</script>
+
+</body>
+</html>
